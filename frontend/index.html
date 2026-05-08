@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Digital Memory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-brain brand-icon"></i>
+                <h2>Digital Memory</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="chat-view">
+                    <i class="fa-regular fa-comments"></i> Copilot Chat
+                </button>
+                <button class="nav-item" data-target="upload-view">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Ingest Knowledge
+                </button>
+                <button class="nav-item" data-target="settings-view">
+                    <i class="fa-solid fa-sliders"></i> Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot online"></span> API Connected
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Chat View -->
+            <section id="chat-view" class="view active">
+                <header class="view-header">
+                    <h1>Cognitive Copilot</h1>
+                    <p>Ask questions against your entire digital memory bank.</p>
+                </header>
+                
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <!-- Welcome Message -->
+                        <div class="message assistant">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="bubble">
+                                <p>Hello! I am your AI Digital Memory. Ask me anything about the documents and emails I've ingested.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <form id="chat-form">
+                            <input type="text" id="query-input" placeholder="Recall a memory..." autocomplete="off" required>
+                            <button type="submit" id="send-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload View -->
+            <section id="upload-view" class="view hidden">
+                <header class="view-header">
+                    <h1>Ingest Knowledge</h1>
+                    <p>Add new PDF documents to your memory bank.</p>
+                </header>
+
+                <div class="upload-container">
+                    <div class="drop-zone" id="drop-zone">
+                        <i class="fa-solid fa-file-pdf drop-icon"></i>
+                        <h3>Drag & Drop PDF here</h3>
+                        <p>or</p>
+                        <label for="file-upload" class="btn primary-btn">Browse Files</label>
+                        <input type="file" id="file-upload" accept=".pdf" hidden>
+                    </div>
+
+                    <div id="upload-status" class="status-card hidden">
+                        <div class="spinner"></div>
+                        <p id="upload-status-text">Ingesting document...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings / Sync View -->
+            <section id="settings-view" class="view hidden">
+                <header class="view-header">
+                    <h1>Integrations & Settings</h1>
+                    <p>Manage external knowledge sources.</p>
+                </header>
+
+                <div class="settings-container">
+                    <div class="setting-card">
+                        <div class="setting-info">
+                            <i class="fa-brands fa-google google-icon"></i>
+                            <div>
+                                <h3>Gmail Integration</h3>
+                                <p>Sync recent emails into your memory bank for semantic search.</p>
+                            </div>
+                        </div>
+                        <button id="sync-gmail-btn" class="btn secondary-btn">Sync Now</button>
+                    </div>
+                    
+                    <div id="sync-status" class="status-message"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
